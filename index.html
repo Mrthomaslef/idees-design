@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Idées Design — Thomas Lefevre</title>
+<meta name="description" content="Carnet d'idées de design de Thomas Lefevre : objets imprimés en 3D, déco, typographie.">
+<meta name="theme-color" content="#f6f3ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--bg:#f6f3ef;--ink:#3a2f28;--mute:#8a7a6e;--line:#e4dbd1;--card:#fffdfa;--acc:#c47a52}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+a{color:inherit}
+button,a{touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){html,body{overscroll-behavior-y:contain}}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+header img{width:44px;height:44px;border-radius:11px}
+header h1{font-size:20px;margin:0;letter-spacing:.2px}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #3a2f2814}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#ece6df}
+.card .b{padding:14px 16px 16px}
+.card h2{font-size:16px;margin:0 0 6px}
+.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:#efe6dc;color:#7a5a46}
+.tag.st{background:#e5efe2;color:#466c40}
+.back{display:inline-block;margin-bottom:14px;color:var(--mute);text-decoration:none;font-size:14px}
+.det h2{font-size:24px;margin:0 0 8px;line-height:1.2}
+.det .lead{color:var(--mute);margin:0 0 14px;line-height:1.5}
+.viewer{width:100%;height:min(82vh,700px);border:0;border-radius:16px;background:#e9e4dd;display:block;margin:16px 0 6px}
+.hint{font-size:12px;color:var(--mute);margin:0 0 22px}
+.sec{margin-top:26px}
+.sec h3{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+.fiche{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.fiche td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.fiche tr:first-child td{border-top:0}
+.fiche td:first-child{color:var(--mute);width:38%}
+.txt p{line-height:1.6;margin:0 0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img{width:100%;display:block;cursor:zoom-in}
+.gal figcaption{font-size:13px;color:var(--mute);padding:8px 12px 10px}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.files a:hover{border-color:var(--acc);color:var(--acc)}
+#lb{position:fixed;inset:0;background:#1d1815ee;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+footer{margin-top:40px;color:var(--mute);font-size:12px;text-align:center}
+#ptr{position:fixed;top:10px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--card);box-shadow:0 2px 10px #0002;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:30;transition:opacity .15s}
+#ptr svg{width:20px;height:20px;color:var(--acc)}
+#ptr.spin svg{animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
+<div class="wrap">
+  <header>
+    <img src="assets/icon-192.png" alt="">
+    <div><h1>Idées Design</h1><p>Carnet d'idées de Thomas Lefevre — objets, déco, impression 3D</p></div>
+  </header>
+  <main id="app"></main>
+  <footer>Idées partagées librement · modèles 3D conçus par Thomas Lefevre</footer>
+</div>
+<div id="lb"><img alt=""></div>
+<script src="data/embedded_data.js?v=1"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA = window.IDEES_DATA || {idees: []};
+const fmt = d => new Date(d + 'T12:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+const tags = i => `<div class="tags"><span class="tag st">${esc(i.statut)}</span>${i.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+function liste() {
+  const ids = [...DATA.idees].sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="grid">${ids.map(i => `<a class="card" href="#/idee/${esc(i.id)}">
+    <img src="${esc(i.couverture)}" alt="" loading="lazy"><div class="b"><h2>${esc(i.titre)}</h2><p>${esc(i.accroche)}</p>${tags(i)}</div></a>`).join('')}</div>`;
+}
+function detail(i) {
+  return `<a class="back" href="#/">← Toutes les idées</a><div class="det">
+  <h2>${esc(i.titre)}</h2><p class="lead">${esc(i.accroche)}<br><small>${fmt(i.date)}</small></p>${tags(i)}
+  ${i.vue3d ? `<iframe class="viewer" src="${esc(i.vue3d)}" title="Vue 3D interactive" loading="lazy"></iframe>
+  <p class="hint">Vue 3D interactive : glisser pour tourner, pincer ou molette pour zoomer, boutons pour voir une lettre, le dos ou une autre couleur.</p>` : ''}
+  <div class="sec"><h3>Fiche</h3><table class="fiche">${i.fiche.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
+  <div class="sec txt"><h3>L'idée</h3>${i.texte.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+  <div class="sec"><h3>Images</h3><div class="gal">${i.images.map(m => `<figure><img src="${esc(m.src)}" alt="${esc(m.legende)}" loading="lazy"><figcaption>${esc(m.legende)}</figcaption></figure>`).join('')}</div></div>
+  ${i.fichiers?.length ? `<div class="sec"><h3>Fichiers à imprimer</h3><div class="files">${i.fichiers.map(f => `<a href="${esc(f.href)}" download>⬇ ${esc(f.nom)}</a>`).join('')}</div></div>` : ''}
+  </div>`;
+}
+function route() {
+  const m = location.hash.match(/^#\/idee\/([\w-]+)/), app = document.getElementById('app');
+  const i = m && DATA.idees.find(x => x.id === m[1]);
+  app.innerHTML = i ? detail(i) : liste();
+  document.title = i ? `${i.titre} — Idées Design` : 'Idées Design — Thomas Lefevre';
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+// Données fraîches (le fichier embarqué sert hors-ligne / en file://)
+fetch('data/idees.json?v=' + Date.now()).then(r => r.ok && r.json()).then(d => { if (d && d.version >= DATA.version) { DATA = d; route(); } }).catch(() => {});
+// Visionneuse d'images
+const lb = document.getElementById('lb');
+document.addEventListener('click', e => { if (e.target.matches('.gal img')) { lb.querySelector('img').src = e.target.src; lb.classList.add('on'); } });
+lb.addEventListener('click', () => lb.classList.remove('on'));
+// Tirer pour actualiser (tactile + souris), flèche seule
+(() => {
+  const ptr = document.getElementById('ptr'); let y0 = null, d = 0;
+  const start = y => { if (scrollY <= 0 && !lb.classList.contains('on')) { y0 = y; d = 0; } };
+  const move = y => { if (y0 === null) return; d = Math.max(0, y - y0); ptr.style.opacity = Math.min(1, d / 80); ptr.style.transform = `translateY(${Math.min(d, 90) * .5}px) rotate(${d * 3}deg)`; };
+  const end = () => { if (y0 === null) return; if (d > 80) { ptr.classList.add('spin'); navigator.vibrate?.(12); setTimeout(() => location.reload(), 250); } else { ptr.style.opacity = 0; ptr.style.transform = ''; } y0 = null; };
+  addEventListener('touchstart', e => start(e.touches[0].clientY), {passive: true});
+  addEventListener('touchmove', e => move(e.touches[0].clientY), {passive: true});
+  addEventListener('touchend', end);
+  addEventListener('mousedown', e => { if (e.target.closest('iframe,a,button,img')) return; start(e.clientY); });
+  addEventListener('mousemove', e => { if (e.buttons) move(e.clientY); });
+  addEventListener('mouseup', end);
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
