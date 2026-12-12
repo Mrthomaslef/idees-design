@@ -19,7 +19,7 @@ button.on{background:#c47a52;color:#fff;border-color:transparent}
 <script>
 // Cadre à perles : 40 perles Ø15 mm sur un carré arrondi (axe à 77 mm du centre), plaque 150 x 150 x 10 mm.
 const BEADS=[[77,6.63],[77,21.644],[77,36.658],[77,51.671],[77,66.685]];
-const NAMES=['Hippolyte','Yazid','Macil','Stefano','Adina'];
+const NAMES=[['Hippolyte','MONNIER'],['Yazid','ALLEL'],['Macil','HAMADOUCHE'],['Stefano','LUSI'],['Adina','COSTEA']];
 const cv=document.getElementById('c'),gl=cv.getContext('webgl2');
 const VS=`#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0,1);}`;
@@ -66,9 +66,9 @@ gl.uniform2fv(U('uB'),BEADS.flat());gl.uniform1i(U('uT'),0);
 // contenu de la plaque (texture) : 1024 px = 150 mm
 const tc=document.createElement('canvas');tc.width=tc.height=1024;const x=tc.getContext('2d');
 function plate(){x.fillStyle='#f7f3ec';x.fillRect(0,0,1024,1024);x.fillStyle='#3b322c';x.textAlign='center';x.textBaseline='middle';
- x.font='600 30px system-ui,-apple-system,sans-serif';x.letterSpacing='9px';x.fillText('CHEFS DE CLINIQUE',512,205);
- x.letterSpacing='0px';x.fillRect(452,248,120,3);
- x.font='italic 400 76px Didot,"Bodoni 72",Georgia,serif';NAMES.forEach((n,i)=>x.fillText(n,512,345+i*112));
+ const F=(sz)=>`400 ${sz}px Didot,"Bodoni 72",Georgia,serif`;let sz=64;x.font=F(sz);
+ const w=Math.max(...NAMES.map(([p,n])=>x.measureText('Dr '+p+' '+n).width));if(w>780){sz=Math.floor(sz*780/w);x.font=F(sz)}
+ const gap=sz*1.95,y0=512-gap*(NAMES.length-1)/2;NAMES.forEach(([p,n],i)=>x.fillText('Dr '+p+' '+n,512,y0+i*gap));
  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);draw()}
 const COLS={'Rose':[.91,.64,.70],'Lilas':[.73,.74,.91],'Crème':[.95,.93,.87],'Vert sauge':[.66,.74,.58],'Terracotta':[.82,.52,.40]};

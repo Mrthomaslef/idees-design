@@ -12,19 +12,19 @@
         "Déco bureau",
         "Cadre"
       ],
-      "couverture": "idees/cadre-perles/carte.jpg",
+      "couverture": "idees/cadre-perles/carte.jpg?v=2",
       "vue3d": "idees/cadre-perles/vue3d.html",
       "images": [
         {
-          "src": "idees/cadre-perles/face.jpg",
+          "src": "idees/cadre-perles/face.jpg?v=2",
           "legende": "De face : les perles recouvrent 6 mm du bord de la plaque"
         },
         {
-          "src": "idees/cadre-perles/rasante.jpg",
+          "src": "idees/cadre-perles/rasante.jpg?v=2",
           "legende": "Vue rasante (lilas) : relief de 17 mm, la bande d'appui de 1 cm se cache sous les perles"
         },
         {
-          "src": "idees/cadre-perles/sauge.jpg",
+          "src": "idees/cadre-perles/sauge.jpg?v=2",
           "legende": "Variante vert sauge"
         }
       ],
@@ -40,6 +40,10 @@
         [
           "Plaque",
           "150 × 150 × 10 mm, déjà fixée : le cadre se pose par-dessus"
+        ],
+        [
+          "Contenu de la plaque",
+          "« Dr Prénom NOM » des 5 chefs de clinique, une ligne chacun"
         ],
         [
           "Recouvrement",
