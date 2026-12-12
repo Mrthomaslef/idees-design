@@ -73,7 +73,7 @@ footer{margin-top:40px;color:var(--mute);font-size:12px;text-align:center}
   <footer>Idées partagées librement · modèles 3D conçus par Thomas Lefevre</footer>
 </div>
 <div id="lb"><img alt=""></div>
-<script src="data/embedded_data.js?v=3"></script>
+<script src="data/embedded_data.js?v=4"></script>
 <script>
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA = window.IDEES_DATA || {idees: []};
@@ -88,7 +88,7 @@ function detail(i) {
   return `<a class="back" href="#/">← Toutes les idées</a><div class="det">
   <h2>${esc(i.titre)}</h2><p class="lead">${esc(i.accroche)}<br><small>${fmt(i.date)}</small></p>${tags(i)}
   ${i.vue3d ? `<iframe class="viewer" src="${esc(i.vue3d)}" title="Vue 3D interactive" loading="lazy"></iframe>
-  <p class="hint">Vue 3D interactive : glisser pour tourner, pincer ou molette pour zoomer, boutons pour voir une lettre, le dos ou une autre couleur.</p>` : ''}
+  <p class="hint">Vue 3D interactive : glisser pour tourner, pincer ou molette pour zoomer, boutons pour changer de vue ou de couleur.</p>` : ''}
   <div class="sec"><h3>Fiche</h3><table class="fiche">${i.fiche.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
   <div class="sec txt"><h3>L'idée</h3>${i.texte.map(p => `<p>${esc(p)}</p>`).join('')}</div>
   <div class="sec"><h3>Images</h3><div class="gal">${i.images.map(m => `<figure><img src="${esc(m.src)}" alt="${esc(m.legende)}" loading="lazy"><figcaption>${esc(m.legende)}</figcaption></figure>`).join('')}</div></div>

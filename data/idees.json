@@ -2,6 +2,104 @@
   "version": 1,
   "idees": [
     {
+      "id": "plaque-femurs",
+      "titre": "Plaque aux deux fémurs — bureau des chefs de clinique",
+      "accroche": "Deux vrais fémurs issus d'un scanner, en relief de part et d'autre de la plaque de porte (15 × 15 cm). Tête et condyles débordent légèrement devant la plaque. Vue postérieure : condyles et échancrure bien lisibles.",
+      "date": "2026-12-12",
+      "statut": "Prêt à imprimer",
+      "tags": [
+        "Impression 3D",
+        "Anatomie",
+        "Déco bureau"
+      ],
+      "couverture": "idees/plaque-femurs/carte.jpg",
+      "vue3d": "idees/plaque-femurs/vue3d.html",
+      "images": [
+        {
+          "src": "idees/plaque-femurs/face.jpg",
+          "legende": "De face : têtes fémorales tournées vers la plaque, 172 mm de haut"
+        },
+        {
+          "src": "idees/plaque-femurs/condyles.jpg",
+          "legende": "Gros plan : condyles et échancrure intercondylienne (vue postérieure)"
+        },
+        {
+          "src": "idees/plaque-femurs/rasante.jpg",
+          "legende": "Vue rasante : 22 mm de relief, semelle invisible sous l'os"
+        },
+        {
+          "src": "idees/plaque-femurs/noir.jpg",
+          "legende": "Variante en PLA noir"
+        },
+        {
+          "src": "idees/plaque-femurs/plateau.jpg",
+          "legende": "Les deux fémurs sur le plateau de la Bambu A1 mini, dos sur le plateau"
+        }
+      ],
+      "fiche": [
+        [
+          "Fémurs",
+          "172 × 41 × 22 mm chacun (échelle 0,425 d'un fémur réel)"
+        ],
+        [
+          "Modèle anatomique",
+          "Scanner « Thigh Bone Scan – Femur (R) » de KubiV (MakerWorld 114916, CC BY-NC), 3 tronçons réassemblés"
+        ],
+        [
+          "Vue",
+          "Postérieure : condyles, échancrure, crête intertrochantérienne, petit trochanter"
+        ],
+        [
+          "Plaque",
+          "150 × 150 × 10 mm existante · « Dr Prénom NOM » des chefs de clinique"
+        ],
+        [
+          "Impression",
+          "Un seul plateau, dos sur le plateau, supports en arbre légers"
+        ],
+        [
+          "Réglage conseillé",
+          "Couches 0,20 mm · ≈ 1 h 25 · ≈ 34 g de PLA ivoire ou « os »"
+        ],
+        [
+          "Fixation",
+          "Adhésif double face de chaque côté de la plaque, sans percer"
+        ]
+      ],
+      "texte": [
+        "Clin d'œil au squelette du service qui a perdu son fémur : la plaque est encadrée par deux fémurs anatomiques.",
+        "Premier essai avec un fémur MakerWorld plus « lisse » : condyles trop peu marqués. Le scanner de KubiV, livré en trois tronçons pour l'impression, a été réassemblé en alignant les faces de coupe (recouvrement des sections à 99 %), puis les jonctions ont été lissées.",
+        "Chaque os est coupé à l'arrière pour un dos plat (22 mm de relief), avec une semelle calculée pour épouser exactement le dessous de l'os. Le logement de la plaque est retiré, si bien que tête et condyles passent devant son bord.",
+        "Crédit : fémur « Thigh Bone Scan – Femur (R) » par KubiV sur MakerWorld, licence CC BY-NC (usage non commercial, attribution)."
+      ],
+      "fichiers": [
+        {
+          "nom": "Fémur gauche (3MF)",
+          "href": "idees/plaque-femurs/stl/femur_gauche_plaque.3mf"
+        },
+        {
+          "nom": "Fémur droit (3MF)",
+          "href": "idees/plaque-femurs/stl/femur_droit_plaque.3mf"
+        },
+        {
+          "nom": "Modèle d'origine (MakerWorld, KubiV)",
+          "href": "https://makerworld.com/models/114916"
+        },
+        {
+          "nom": "Réassemblage des tronçons (Python)",
+          "href": "idees/plaque-femurs/stl/assemble_kubiv.py"
+        },
+        {
+          "nom": "Mise en relief + plaque (Python)",
+          "href": "idees/plaque-femurs/stl/build.py"
+        },
+        {
+          "nom": "Lissage des jonctions (Python)",
+          "href": "idees/plaque-femurs/stl/lisse_jonctions.py"
+        }
+      ]
+    },
+    {
       "id": "cadre-perles",
       "titre": "Cadre à perles — plaque des chefs de clinique",
       "accroche": "Un chapelet de 40 grosses perles brillantes qui vient coiffer la plaque de porte existante (15 × 15 cm) et mord légèrement sur son bord. Une seule pièce, une seule couleur, sans peinture.",
