@@ -1,5 +1,5 @@
 // Réseau d'abord (mises à jour visibles tout de suite), cache en secours hors-ligne.
-const CACHE = 'idees-design-v4';
+const CACHE = 'idees-design-v5';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
