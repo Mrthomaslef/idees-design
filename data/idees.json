@@ -334,7 +334,7 @@
     "Base anatomique : une vraie colonne lombaire reconstruite à partir d'un scanner (modèle MakerWorld « Lumbar Spine – Real Patient », licence Standard Digital File). L1 et L2 ont été séparées puis chaque lésion a été modélisée sur L2, sous une L1 intacte, avec le disque intervertébral.",
     "A0 : fracture de l'apophyse transverse. A1 : tassement cunéiforme d'un plateau, mur postérieur intact. A2 : séparation frontale à travers les deux plateaux (« pincer »). A3 : burst d'un plateau avec atteinte du mur postérieur et recul d'un fragment dans le canal. A4 : burst des deux plateaux, élargissement interpédiculaire, fracture verticale de la lame.",
     "B1 : fracture de Chance, trait horizontal transosseux de l'épineuse au corps avec charnière antérieure. B2 : rupture de la bande de tension postérieure associée à un tassement, écart interépineux et articulaires subluxées. B3 : hyperextension, ouverture antérieure du disque. C : translation de L1 avec articulaires fracturées.",
-    "Les lésions sont légèrement accentuées pour être lisibles de profil, côté étiquette. Les maillages des vertèbres ne sont pas publiés ici (licence du scanner d'origine) : seuls les supports, le cartouche et les scripts de génération le sont."
+    "Les lésions sont légèrement accentuées pour être lisibles de profil, côté étiquette. La vue 3D tourne autour de chaque pièce à partir de 72 vues pré-rendues : les maillages des vertèbres ne sont pas diffusés (licence du scanner d'origine), seuls les supports, le cartouche et les scripts de génération le sont."
    ],
    "fichiers": [
     {
@@ -365,7 +365,8 @@
      "nom": "Outils voxel : fragments, disque, piédestal (Python)",
      "href": "idees/fractures-ao-spine/fichiers/lib.py"
     }
-   ]
+   ],
+   "vue3d": "idees/fractures-ao-spine/vue3d.html"
   }
  ]
 }

@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+html,body{margin:0;background:#f6f3ef}#w{font-family:system-ui,-apple-system,sans-serif;color:#3a2f28}
+#v{position:relative;width:100%;height:min(68vh,560px);border-radius:14px;background:#f8f8f8;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+#v:active{cursor:grabbing}
+#v img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;pointer-events:none;transform-origin:center;transition:none}
+#load{position:absolute;left:12px;bottom:10px;font-size:12px;color:#8a7a6e}
+#nom{position:absolute;left:14px;top:10px;font-size:15px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.row span{font-size:12px;color:#8a7a6e;margin-right:4px}
+button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid #d8cfc6;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation}
+button.on{background:#c47a52;color:#fff;border-color:transparent}
+#h{font-size:12px;color:#8a7a6e;margin-top:8px}
+</style></head><body><div id="w">
+<div id="v"><img id="im" alt="Vue 3D"><div id="nom"></div><div id="load"></div></div>
+<div class="row" id="ty"><span>Type</span></div>
+<div class="row" id="vw"><span>Vue</span></div>
+<div id="h">Glisser pour tourner autour de la pièce (haut / bas pour la hauteur) · molette ou pincer pour zoomer · double-clic pour revenir de profil</div>
+</div>
+<script>
+// Vues pré-rendues : 24 orientations x 3 hauteurs par pièce (le maillage du scanner n'est pas diffusé).
+const T=[['A0','Fracture mineure (apophyse transverse)'],['A1','Tassement cunéiforme'],['A2','Séparation « pincer »'],['A3','Burst incomplet'],['A4','Burst complet'],['B1','Chance osseuse'],['B2','Rupture de la bande de tension postérieure'],['B3','Hyperextension'],['C','Translation']];
+const NA=24,NE=3;
+const VUES=[['Profil',0,0],['3/4 avant',3,1],['Face',18,0],['Dos',6,0],['3/4 arrière',9,1],['Dessus',0,2]];
+let k='A1',a=0,e=0,z=1,cache={};
+const im=document.getElementById('im'),v=document.getElementById('v'),ld=document.getElementById('load'),nom=document.getElementById('nom');
+const src=(kk,ie,ia)=>`vues/${kk}_${ie}_${String(ia).padStart(2,'0')}.jpg`;
+function preload(kk){ if(cache[kk]) return; cache[kk]=[]; let n=0;
+  for(let ie=0;ie<NE;ie++)for(let ia=0;ia<NA;ia++){const i=new Image(); i.onload=()=>{n++; if(kk===k) ld.textContent=n<NA*NE?`Chargement ${n}/${NA*NE}`:'';}; i.src=src(kk,ie,ia); cache[kk].push(i);} }
+function draw(){ im.src=src(k,e,((a%NA)+NA)%NA); im.style.transform=`scale(${z})`; nom.textContent=k+' · '+T.find(t=>t[0]===k)[1]; }
+const ty=document.getElementById('ty');
+T.forEach(([c])=>{const b=document.createElement('button'); b.textContent=c; b.onclick=()=>{k=c; preload(k); [...ty.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b)); draw();}; if(c===k)b.classList.add('on'); ty.appendChild(b);});
+const vw=document.getElementById('vw');
+VUES.forEach(([n,ia,ie])=>{const b=document.createElement('button'); b.textContent=n; b.onclick=()=>{a=ia;e=ie;stopAuto();draw();}; vw.appendChild(b);});
+let drag=null,auto=setInterval(()=>{a++;draw();},160);
+function stopAuto(){ if(auto){clearInterval(auto);auto=null;} }
+const pts=new Map();
+v.addEventListener('pointerdown',ev=>{stopAuto(); v.setPointerCapture(ev.pointerId); pts.set(ev.pointerId,[ev.clientX,ev.clientY]); drag={x:ev.clientX,y:ev.clientY,a,e,d:null,z};});
+v.addEventListener('pointermove',ev=>{ if(!drag||!pts.has(ev.pointerId)) return; pts.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pts.size===2){const [p,q]=[...pts.values()]; const d=Math.hypot(p[0]-q[0],p[1]-q[1]); if(drag.d===null) drag.d=d; z=Math.min(3,Math.max(1,drag.z*d/drag.d)); draw(); return;}
+  const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+  a=drag.a-Math.round(dx/14); e=Math.min(NE-1,Math.max(0,drag.e+Math.round(dy/60))); draw();});
+const up=ev=>{pts.delete(ev.pointerId); if(pts.size===0) drag=null;};
+v.addEventListener('pointerup',up); v.addEventListener('pointercancel',up);
+v.addEventListener('wheel',ev=>{ev.preventDefault(); stopAuto(); z=Math.min(3,Math.max(1,z*(ev.deltaY<0?1.1:0.9))); draw();},{passive:false});
+v.addEventListener('dblclick',()=>{a=0;e=0;z=1;draw();});
+const q=new URLSearchParams(location.search); if(q.get('t')&&T.some(t=>t[0]===q.get('t'))){k=q.get('t'); [...ty.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x.textContent===k));}
+preload(k); draw();
+</script></body></html>
